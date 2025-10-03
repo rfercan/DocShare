@@ -1,0 +1,92 @@
+﻿@model DocShare.Models.LoginViewModel
+@{
+    var siteKey = ViewData["SiteKey"] as string;
+}
+
+<div class="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+    <div class="card shadow-lg rounded-4 p-4" style="width: 100%; max-width: 400px;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">DocShare Girişi</h2>
+         @*    <p class="text-muted">Kullanıcı adı ve şifrenizi giriniz</p> *@
+        </div>
+
+        <form method="post" asp-action="Login" class="needs-validation" novalidate id="loginForm">
+
+            <!-- Kullanıcı Adı -->
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="username" name="username" placeholder="Kullanıcı Adı" required>
+                <label for="username">Kullanıcı Adı</label>
+                <div class="invalid-feedback">
+                    Lütfen kullanıcı adınızı girin.
+                </div>
+            </div>
+
+            <!-- Şifre -->
+            <div class="form-floating mb-3">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Şifre" required>
+                <label for="password">Şifre</label>
+                <div class="invalid-feedback">
+                    Lütfen şifrenizi girin.
+                </div>
+            </div>
+
+            <!-- reCAPTCHA Checkbox -->
+            <div class="mb-3 d-flex justify-content-center">
+                <div class="g-recaptcha" data-sitekey="@siteKey" data-callback="enableButton"></div>
+            </div>
+
+            <!-- Giriş Butonu -->
+           @*  <button type="submit" id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold fs-5" disabled> *@
+            <button type="submit" id="submitBtn" class="btn btn-primary w-100 py-2 fw-bold fs-5">
+                Giriş Yap
+            </button>
+
+            <!-- Hata Mesajları -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="text-danger text-center mt-3">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
+        </form>
+
+        <div class="text-center text-muted mt-4 small">
+            &copy; 2025 DocShare. Tüm hakları saklıdır.
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <!-- Enable submit button after captcha -->
+   <script>
+        @*  function enableButton() {
+            document.getElementById('submitBtn').disabled = false;
+        } *@
+
+        // Bootstrap validation
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+}
+
+
+
+
+
+
